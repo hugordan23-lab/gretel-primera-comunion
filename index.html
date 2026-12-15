@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8dce8">
+<title>Primera Comunión de Gretel</title>
+<style>
+:root{--pink:#c21863;--rose:#f8dce8;--gold:#b8860b;--ink:#54233a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff9fc,#fce6ef);color:var(--ink);font-family:Georgia,serif;text-align:center}
+main{max-width:760px;margin:auto;padding:18px}
+.hero{position:relative;overflow:hidden;border:1px solid #e9c47c;border-radius:24px;background:#fff8fc;box-shadow:0 12px 35px #7d31521c}
+.hero img{display:block;width:100%;height:auto}
+.actions{padding:24px 16px 30px}
+h1{color:var(--pink);font-size:clamp(2rem,7vw,3.5rem);margin:8px 0}
+p{font-size:1.12rem;line-height:1.55}
+.count{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0}
+.unit{background:#fff;border:1px solid #efb7ce;border-radius:14px;padding:12px 16px;min-width:75px;box-shadow:0 4px 12px #9e41651a}
+.unit strong{display:block;color:var(--pink);font-size:1.6rem}
+.btn{display:inline-block;margin:8px;padding:13px 18px;border-radius:28px;background:linear-gradient(90deg,#d41470,#f04b96);color:white;text-decoration:none;font:600 1rem Arial,sans-serif;box-shadow:0 5px 12px #b8326a35}
+.btn.secondary{background:linear-gradient(90deg,#9b6b19,#d3a94b)}
+.note{font:italic 1rem Georgia,serif;color:#78435a}
+footer{padding:20px;color:#86536a;font-size:.9rem}
+.fade{animation:fade 1.3s ease both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+</head>
+<body>
+<main class="fade">
+  <section class="hero">
+    <img src="assets/invitacion-gretel.png" alt="Invitación a la Primera Comunión de Gretel Jurado Palafox">
+    <div class="actions">
+      <h1>¡Te esperamos!</h1>
+      <p>Será una alegría compartir contigo este día tan especial.</p>
+      <h2>Cuenta regresiva</h2>
+      <div class="count" aria-live="polite">
+        <div class="unit"><strong id="days">—</strong>Días</div>
+        <div class="unit"><strong id="hours">—</strong>Horas</div>
+        <div class="unit"><strong id="minutes">—</strong>Minutos</div>
+        <div class="unit"><strong id="seconds">—</strong>Segundos</div>
+      </div>
+      <h2>Confirma tu asistencia</h2>
+      <a class="btn" href="https://wa.me/522229044782?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20Primera%20Comuni%C3%B3n%20de%20Gretel." target="_blank" rel="noopener">WhatsApp 222 904 4782</a>
+      <a class="btn" href="https://wa.me/522215747952?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20Primera%20Comuni%C3%B3n%20de%20Gretel." target="_blank" rel="noopener">WhatsApp 221 574 79 52</a>
+      <h2>Ubicaciones</h2>
+      <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Iglesia+Nuestra+Se%C3%B1ora+de+la+Anunciaci%C3%B3n" target="_blank" rel="noopener">Buscar iglesia en Maps</a>
+      <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Salon+Jardin+de+Fiestas" target="_blank" rel="noopener">Buscar salón en Maps</a>
+      <p class="note">Sábado 13 de marzo de 2027 · 12:45 p. m.</p>
+    </div>
+  </section>
+  <footer>Con cariño, familia de Gretel.</footer>
+</main>
+<script>
+const target = new Date("2027-03-13T12:45:00");
+function update(){
+  let diff = Math.max(0, target - new Date());
+  const vals = [
+    Math.floor(diff/86400000),
+    Math.floor(diff/3600000)%24,
+    Math.floor(diff/60000)%60,
+    Math.floor(diff/1000)%60
+  ];
+  ["days","hours","minutes","seconds"].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,"0"));
+}
+update(); setInterval(update,1000);
+</script>
+</body>
+</html>
