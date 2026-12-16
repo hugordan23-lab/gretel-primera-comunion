@@ -612,6 +612,15 @@ function makePetal(){
 setInterval(makePetal,850);
 
 </script>
+<audio id="musica" loop>
+  <source src="klavo85-schubert-ave-maria-with-voice-by-kris-klavenes-160120.mp3" type="audio/mpeg">
+</audio>
 
+<script>
+document.addEventListener("click", function() {
+  const audio = document.getElementById("musica");
+  audio.play();
+}, { once: true });
+</script>
 </body>
 </html>
