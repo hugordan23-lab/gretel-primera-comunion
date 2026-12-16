@@ -1,125 +1,617 @@
+
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8dce8">
+<meta name="theme-color" content="#f8ead1">
 <title>Primera Comunión de Gretel</title>
+
 <style>
-:root{--pink:#c21863;--rose:#f8dce8;--gold:#b8860b;--ink:#54233a}
+:root{
+--pink:#c21863;
+--rose:#f8dce8;
+--gold:#b8860b;
+--ink:#54233a;
+}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#fff9fc,#fce6ef);color:var(--ink);font-family:Georgia,serif;text-align:center;overflow-x:hidden}
-main{max-width:760px;margin:auto;padding:18px;position:relative;z-index:1}
-.hero{position:relative;overflow:hidden;border:1px solid #e9c47c;border-radius:24px;background:#fff8fc;box-shadow:0 12px 35px #7d31521c}
+
+body{
+margin:0;
+background:linear-gradient(135deg,#fff9fc,#fce6ef);
+color:var(--ink);
+font-family:Georgia,serif;
+text-align:center;
+overflow-x:hidden;
+}
+
+main{
+max-width:760px;
+margin:auto;
+padding:18px;
+position:relative;
+z-index:1;
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+border:1px solid #e9c47c;
+border-radius:24px;
+background:#fff8fc;
+box-shadow:0 12px 35px #7d31521c;
+}
+
 .invite{display:block;width:100%;height:auto}
+
 .actions{padding:22px 16px 30px}
 h1{color:var(--pink);font-size:clamp(2rem,7vw,3.5rem);margin:8px 0}
 h2{color:#9b6b19}
 p{font-size:1.08rem;line-height:1.55}
-.count{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0}
-.unit{background:#fff;border:1px solid #efb7ce;border-radius:14px;padding:12px 16px;min-width:75px;box-shadow:0 4px 12px #9e41651a}
-.unit strong{display:block;color:var(--pink);font-size:1.6rem}
-.btn{display:inline-block;margin:8px;padding:13px 18px;border:0;border-radius:28px;background:linear-gradient(90deg,#d41470,#f04b96);color:white;text-decoration:none;font:600 1rem Arial,sans-serif;box-shadow:0 5px 12px #b8326a35;cursor:pointer}
-.btn.secondary{background:linear-gradient(90deg,#9b6b19,#d3a94b)}
+
+.count{
+display:flex;
+justify-content:center;
+gap:9px;
+flex-wrap:wrap;
+margin:20px 0;
+}
+
+.unit{
+background:#fff;
+border:1px solid #efb7ce;
+border-radius:14px;
+padding:12px 16px;
+min-width:75px;
+box-shadow:0 4px 12px #9e41651a;
+}
+
+.unit strong{
+display:block;
+color:var(--pink);
+font-size:1.6rem;
+}
+
+.btn{
+display:inline-block;
+margin:8px;
+padding:13px 18px;
+border:0;
+border-radius:28px;
+background:linear-gradient(90deg,#d41470,#f04b96);
+color:white;
+text-decoration:none;
+font:600 1rem Arial,sans-serif;
+box-shadow:0 5px 12px #b8326a35;
+cursor:pointer;
+}
+
+.btn.secondary{
+background:linear-gradient(90deg,#9b6b19,#d3a94b);
+}
+
 .note{font:italic 1rem Georgia,serif;color:#78435a}
 footer{padding:20px;color:#86536a;font-size:.9rem}
+
 .fade{animation:fade 1.3s ease both}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.petal{position:fixed;top:-35px;z-index:0;pointer-events:none;color:#e88caf;animation:fall linear forwards;opacity:.8}
-@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:.08}}
-.sparkle{position:absolute;color:#d3a94b;animation:twinkle 2s ease-in-out infinite alternate;pointer-events:none}
-@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:none}
+}
+
+.petal{
+position:fixed;
+top:-35px;
+z-index:0;
+pointer-events:none;
+color:#e88caf;
+animation:fall linear forwards;
+opacity:.8;
+}
+
+@keyframes fall{
+to{
+transform:translate3d(var(--drift),110vh,0) rotate(540deg);
+opacity:.08;
+}
+}
+
+.sparkle{
+position:absolute;
+color:#d3a94b;
+animation:twinkle 2s ease-in-out infinite alternate;
+pointer-events:none;
+}
+
+@keyframes twinkle{
+from{opacity:.15;transform:scale(.7)}
+to{opacity:1;transform:scale(1.25)}
+}
+
 .music-hint{font-size:.92rem;color:#86536a}
-@media(prefers-reduced-motion:reduce){.fade{animation:none}.petal{display:none}}
+
+/* SOBRE DE INVITACIÓN */
+
+.envelope-screen{
+position:fixed;
+inset:0;
+z-index:100;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:
+radial-gradient(ellipse at center,#fffdf8,#f4e5cc 75%,#e8d2ad);
+transition:opacity 1s ease,visibility 1s ease;
+}
+
+.envelope-screen.opened{
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+}
+
+.envelope-content{
+width:min(100%,390px);
+text-align:center;
+}
+
+.envelope-heading{
+color:#9b6b19;
+font-size:clamp(25px,7vw,34px);
+margin-bottom:12px;
+}
+
+.envelope-subtitle{
+color:#785d3b;
+font-size:16px;
+margin-bottom:35px;
+}
+
+.envelope{
+position:relative;
+width:100%;
+aspect-ratio:1.48;
+margin:0 auto 35px;
+background:linear-gradient(145deg,#fffdf5,#ead8b8);
+border:2px solid #c5a05b;
+border-radius:9px;
+box-shadow:0 16px 35px #73572d35;
+perspective:900px;
+}
+
+.envelope-back{
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,#f7edda,#e6d1a9);
+border-radius:7px;
+}
+
+.envelope-letter{
+position:absolute;
+left:9%;
+top:8%;
+width:82%;
+height:82%;
+background:#fffdf7;
+border:1px solid #d6b978;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+color:#9b6b19;
+transition:transform 1.5s ease;
+}
+
+.envelope-letter span{
+font-size:17px;
+letter-spacing:2px;
+}
+
+.envelope-letter strong{
+font-size:30px;
+color:#b8860b;
+margin-top:8px;
+}
+
+.envelope-front{
+position:absolute;
+inset:0;
+background:linear-gradient(145deg,#f4e4c5,#e7d0a6);
+clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+border-radius:7px;
+}
+
+.envelope-flap{
+position:absolute;
+inset:0;
+background:linear-gradient(145deg,#fff8e9,#e9d4ac);
+clip-path:polygon(0 0,100% 0,50% 60%);
+transform-origin:top center;
+transition:transform 1.2s ease;
+z-index:3;
+filter:drop-shadow(0 3px 3px #8c6b3540);
+}
+
+.wax-seal{
+position:absolute;
+z-index:4;
+left:50%;
+top:48%;
+transform:translate(-50%,-50%);
+width:67px;
+height:67px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle at 35% 30%,#f5dc94,#bd8b32 75%);
+border:3px solid #d6b45f;
+box-shadow:0 4px 10px #80602b55;
+color:#fff8e3;
+font-size:34px;
+font-family:Georgia,serif;
+transition:opacity .4s ease,transform .5s ease;
+}
+
+.envelope-screen.opening .envelope-flap{
+transform:rotateX(180deg);
+}
+
+.envelope-screen.opening .wax-seal{
+opacity:0;
+transform:translate(-50%,-50%) scale(.5);
+}
+
+.envelope-screen.opening .envelope-letter{
+transform:translateY(-55%);
+}
+
+.open-button{
+padding:16px 34px;
+border:1px solid #b8860b;
+border-radius:35px;
+background:linear-gradient(110deg,#a77a29,#e4c77f,#a77a29);
+color:white;
+font:600 17px Georgia,serif;
+box-shadow:0 7px 20px #94702f44;
+cursor:pointer;
+}
+
+.open-button:active{transform:scale(.97)}
+
+.opening-text{
+margin-top:20px;
+color:#9b6b19;
+font-style:italic;
+font-size:15px;
+}
+
+@media(prefers-reduced-motion:reduce){
+.fade{animation:none}
+.petal{display:none}
+.envelope-screen,.envelope-flap,.envelope-letter{transition:none}
+}
 </style>
 </head>
+
 <body>
+
+<!-- PANTALLA INICIAL DEL SOBRE -->
+
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="envelope-content">
+
+    <div class="envelope-heading">
+      Una invitación especial
+    </div>
+
+    <p class="envelope-subtitle">
+      Con mucho cariño, te invitamos a celebrar
+      un día inolvidable.
+    </p>
+
+    <div class="envelope">
+
+      <div class="envelope-back"></div>
+
+      <div class="envelope-letter">
+        <span>PRIMERA COMUNIÓN</span>
+        <strong>Gretel</strong>
+        <span>2027</span>
+      </div>
+
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+
+      <div class="wax-seal">G</div>
+
+    </div>
+
+    <button class="open-button" id="openEnvelope">
+      ✨ Abrir invitación ✨
+    </button>
+
+    <div class="opening-text">
+      Toca el sello para descubrir la invitación
+    </div>
+
+  </div>
+</div>
+
+<!-- INVITACIÓN ORIGINAL -->
+
 <main class="fade">
+
   <section class="hero">
+
     <span class="sparkle" style="top:12px;left:18px">✧</span>
-    <span class="sparkle" style="top:28px;right:24px;animation-delay:.7s">✦</span>
-    <img class="invite" src="invitacion-gretel.png" alt="Invitación a la Primera Comunión de Gretel Jurado Palafox">
+    <span class="sparkle" style="top:28px;right:24px">✦</span>
+
+    <img class="invite"
+    src="invitacion-gretel.png"
+    alt="Invitación a la Primera Comunión de Gretel Jurado Palafox">
+
     <div class="actions">
+
       <h1>¡Te esperamos!</h1>
-      <p>Será una alegría compartir contigo este día tan especial.</p>
-      <button class="btn" id="musicButton" type="button">♫ Escuchar música</button>
-      <p class="music-hint" id="musicStatus">Toca el botón para comenzar el piano instrumental.</p>
+
+      <p>
+        Será una alegría compartir contigo este día tan especial.
+      </p>
+
+      <button class="btn" id="musicButton" type="button">
+        ♫ Escuchar música
+      </button>
+
+      <p class="music-hint" id="musicStatus">
+        Piano instrumental.
+      </p>
+
       <h2>Cuenta regresiva</h2>
+
       <div class="count" aria-live="polite">
         <div class="unit"><strong id="days">—</strong>Días</div>
         <div class="unit"><strong id="hours">—</strong>Horas</div>
         <div class="unit"><strong id="minutes">—</strong>Minutos</div>
         <div class="unit"><strong id="seconds">—</strong>Segundos</div>
       </div>
+
       <h2>Confirma tu asistencia</h2>
-      <a class="btn" href="https://wa.me/522229044782?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20Primera%20Comuni%C3%B3n%20de%20Gretel." target="_blank" rel="noopener">WhatsApp 222 904 4782</a>
-      <a class="btn" href="https://wa.me/522215747952?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20Primera%20Comuni%C3%B3n%20de%20Gretel." target="_blank" rel="noopener">WhatsApp 221 574 79 52</a>
+
+      <a class="btn"
+      href="https://wa.me/522229044782?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20Primera%20Comuni%C3%B3n%20de%20Gretel."
+      target="_blank" rel="noopener">
+      WhatsApp 222 904 4782
+      </a>
+
+      <a class="btn"
+      href="https://wa.me/522215747952?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20Primera%20Comuni%C3%B3n%20de%20Gretel."
+      target="_blank" rel="noopener">
+      WhatsApp 221 574 79 52
+      </a>
+
       <h2>Ubicaciones</h2>
-      <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Iglesia+Nuestra+Se%C3%B1ora+de+la+Anunciaci%C3%B3n" target="_blank" rel="noopener">Buscar iglesia en Maps</a>
-      <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Salon+Jardin+de+Fiestas+Las+Iguanas" target="_blank" rel="noopener">Buscar salón en Maps</a>
-      <p class="note">Sábado 13 de marzo de 2027 · 12:45 p. m.</p>
-      <button class="btn secondary" id="shareButton" type="button">Compartir invitación</button>
+
+      <a class="btn secondary"
+      href="https://www.google.com/maps/search/?api=1&query=Iglesia+Nuestra+Se%C3%B1ora+de+la+Anunciaci%C3%B3n"
+      target="_blank" rel="noopener">
+      Buscar iglesia en Maps
+      </a>
+
+      <a class="btn secondary"
+      href="https://www.google.com/maps/search/?api=1&query=Salon+Jardin+de+Fiestas+Las+Iguanas"
+      target="_blank" rel="noopener">
+      Buscar salón en Maps
+      </a>
+
+      <p class="note">
+        Sábado 13 de marzo de 2027 · 12:45 p. m.
+      </p>
+
+      <button class="btn secondary" id="shareButton" type="button">
+        Compartir invitación
+      </button>
+
     </div>
   </section>
-  <footer>Con cariño, familia de Gretel.</footer>
-</main>
-<script>
-const target = new Date("2027-03-13T12:45:00");
-function update(){
-  const diff = Math.max(0, target - new Date());
-  const vals = [Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
-  ["days","hours","minutes","seconds"].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,"0"));
-}
-update(); setInterval(update,1000);
 
-// Melodía original suave, tipo piano, sintetizada en el navegador.
-// El navegador exige que la persona toque el botón para iniciar el audio.
-let audioCtx=null, playing=false, timer=null, step=0;
-const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23,261.63,329.63,392.00,523.25,440.00,392.00,349.23,329.63];
-function pianoTone(freq, start){
-  const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-  const tone=audioCtx.createOscillator(), toneGain=audioCtx.createGain();
-  osc.type="triangle"; osc.frequency.setValueAtTime(freq,start);
-  tone.type="sine"; tone.frequency.setValueAtTime(freq*2,start);
-  gain.gain.setValueAtTime(0.0001,start);
-  gain.gain.exponentialRampToValueAtTime(0.075,start+0.025);
-  gain.gain.exponentialRampToValueAtTime(0.0001,start+1.15);
-  toneGain.gain.setValueAtTime(0.0001,start);
-  toneGain.gain.exponentialRampToValueAtTime(0.012,start+0.02);
-  toneGain.gain.exponentialRampToValueAtTime(0.0001,start+0.65);
+  <footer>Con cariño, familia de Gretel.</footer>
+
+</main>
+
+<script>
+
+const target = new Date("2027-03-13T12:45:00");
+
+function update(){
+  const diff = Math.max(0,target-new Date());
+
+  const vals=[
+    Math.floor(diff/86400000),
+    Math.floor(diff/3600000)%24,
+    Math.floor(diff/60000)%60,
+    Math.floor(diff/1000)%60
+  ];
+
+  ["days","hours","minutes","seconds"].forEach((id,i)=>{
+    document.getElementById(id).textContent=
+    String(vals[i]).padStart(2,"0");
+  });
+}
+
+update();
+setInterval(update,1000);
+
+// MÚSICA INSTRUMENTAL ORIGINAL
+
+let audioCtx=null;
+let playing=false;
+let timer=null;
+let step=0;
+
+const notes=[
+261.63,329.63,392,329.63,
+293.66,349.23,440,349.23,
+261.63,329.63,392,523.25,
+440,392,349.23,329.63
+];
+
+function pianoTone(freq,start){
+
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+
+  const tone=audioCtx.createOscillator();
+  const toneGain=audioCtx.createGain();
+
+  osc.type="triangle";
+  osc.frequency.setValueAtTime(freq,start);
+
+  tone.type="sine";
+  tone.frequency.setValueAtTime(freq*2,start);
+
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(.075,start+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+1.15);
+
+  toneGain.gain.setValueAtTime(.0001,start);
+  toneGain.gain.exponentialRampToValueAtTime(.012,start+.02);
+  toneGain.gain.exponentialRampToValueAtTime(.0001,start+.65);
+
   osc.connect(gain).connect(audioCtx.destination);
   tone.connect(toneGain).connect(audioCtx.destination);
-  osc.start(start); tone.start(start); osc.stop(start+1.2); tone.stop(start+.7);
+
+  osc.start(start);
+  tone.start(start);
+
+  osc.stop(start+1.2);
+  tone.stop(start+.7);
 }
+
 function playStep(){
+
   if(!playing)return;
+
   const now=audioCtx.currentTime;
+
   pianoTone(notes[step%notes.length],now);
-  if(step%4===0)pianoTone(notes[(step+2)%notes.length]/2,now);
+
+  if(step%4===0){
+    pianoTone(notes[(step+2)%notes.length]/2,now);
+  }
+
   step++;
 }
+
+async function startMusic(){
+
+  if(!audioCtx){
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  }
+
+  if(audioCtx.state==="suspended"){
+    await audioCtx.resume();
+  }
+
+  if(playing)return;
+
+  playing=true;
+  playStep();
+
+  timer=setInterval(playStep,650);
+
+  musicButton.textContent="Ⅱ Pausar música";
+  document.getElementById("musicStatus").textContent=
+  "Piano instrumental activado.";
+}
+
 const musicButton=document.getElementById("musicButton");
+
 musicButton.addEventListener("click",async()=>{
-  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==="suspended")await audioCtx.resume();
-  playing=!playing;
-  if(playing){playStep();timer=setInterval(playStep,650);musicButton.textContent="Ⅱ Pausar música";document.getElementById("musicStatus").textContent="Piano instrumental activado.";}
-  else{clearInterval(timer);musicButton.textContent="♫ Reanudar música";document.getElementById("musicStatus").textContent="Música en pausa.";}
+
+  if(!playing){
+    await startMusic();
+  }else{
+    playing=false;
+    clearInterval(timer);
+    musicButton.textContent="♫ Reanudar música";
+    document.getElementById("musicStatus").textContent=
+    "Música en pausa.";
+  }
+
 });
+
+// APERTURA DEL SOBRE
+
+const envelopeScreen=document.getElementById("envelopeScreen");
+
+document.getElementById("openEnvelope").addEventListener("click",async()=>{
+
+  if(envelopeScreen.classList.contains("opening"))return;
+
+  envelopeScreen.classList.add("opening");
+
+  startMusic().catch(()=>{
+    document.getElementById("musicStatus").textContent=
+    "Toca Escuchar música si el navegador bloqueó el audio.";
+  });
+
+  setTimeout(()=>{
+    envelopeScreen.classList.add("opened");
+  },1600);
+
+});
+
+// COMPARTIR INVITACIÓN
+
 document.getElementById("shareButton").addEventListener("click",async()=>{
-  const data={title:"Primera Comunión de Gretel",text:"Acompáñanos a celebrar la Primera Comunión de Gretel.",url:location.href};
-  if(navigator.share){try{await navigator.share(data)}catch(e){}}
-  else{try{await navigator.clipboard.writeText(location.href);alert("Enlace copiado para compartir.")}catch(e){alert("Copia el enlace de la barra del navegador para compartirlo.")}}
+
+  const data={
+    title:"Primera Comunión de Gretel",
+    text:"Acompáñanos a celebrar la Primera Comunión de Gretel.",
+    url:location.href
+  };
+
+  if(navigator.share){
+    try{await navigator.share(data)}catch(e){}
+  }else{
+    try{
+      await navigator.clipboard.writeText(location.href);
+      alert("Enlace copiado para compartir.");
+    }catch(e){
+      alert("Copia el enlace de la barra del navegador.");
+    }
+  }
+
 });
+
+// PÉTALOS ANIMADOS
+
 function makePetal(){
+
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const el=document.createElement("span");el.className="petal";el.textContent=Math.random()>.5?"✿":"❀";
-  el.style.left=Math.random()*100+"vw";el.style.fontSize=(12+Math.random()*15)+"px";
+
+  const el=document.createElement("span");
+
+  el.className="petal";
+  el.textContent=Math.random()>.5?"✿":"❀";
+
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(12+Math.random()*15)+"px";
+
   el.style.setProperty("--drift",(Math.random()*160-80)+"px");
   el.style.animationDuration=(7+Math.random()*7)+"s";
-  document.body.appendChild(el);setTimeout(()=>el.remove(),15000);
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>el.remove(),15000);
 }
+
 setInterval(makePetal,850);
+
 </script>
+
 </body>
 </html>
