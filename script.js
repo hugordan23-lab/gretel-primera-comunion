@@ -127,7 +127,7 @@ function syncAttendance(){
 response.addEventListener('change',syncAttendance);
 syncAttendance();
 
-const recipients={teresa:'522229044782',hugo:'522215747952'};
+const recipients={teresa:'522215747952',hugo:'522229044782'};
 $('rsvp-form').addEventListener('submit',event=>{
   event.preventDefault();
   const name=$('guest-name').value.trim();
