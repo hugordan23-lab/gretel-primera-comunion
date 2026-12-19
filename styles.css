@@ -248,3 +248,13 @@ body{background:#f9f2e8}
 .memory-qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
 .memory-hint{margin:0 auto 18px;color:var(--muted);font-size:.91rem}
 .memory-note{max-width:480px;margin:14px auto 0;color:var(--muted);font-size:.87rem}
+
+/* Títulos más destacados: dorado profundo y contraste elegante. */
+.cover h1,.hero-kicker{color:#704615;font-weight:600;text-shadow:0 1px 0 #fff9ea,0 2px 7px #b28b3c28}
+.cover h1 .script,.hero-name{color:#79501d;text-shadow:0 1px 1px #fff6df,0 2px 9px #c7a25a38}
+.surname{color:#503622;font-weight:600}
+.section h2{color:#754715;font-size:clamp(2.5rem,5.5vw,4.05rem);font-weight:600;line-height:1.12;text-shadow:0 1px 0 #fffaf0,0 2px 5px #c9a56b28}
+.family-title{color:#78384f;text-shadow:0 1px 0 #fffaf4}
+.event-card h3{color:#65401c;font-weight:600}
+.event-time{color:#79501d}
+.eyebrow{color:#79501d;font-weight:700}
