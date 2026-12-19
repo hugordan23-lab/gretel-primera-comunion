@@ -240,3 +240,11 @@ body{background:#f9f2e8}
 @keyframes count-glow{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 5px #fff9ec,0 0 13px var(--count-glow),0 0 21px var(--count-glow)}}
 @keyframes count-twinkle{0%,100%{opacity:.25;transform:scale(.65) rotate(-15deg)}50%{opacity:1;transform:scale(1.12) rotate(15deg)}}
 @media(prefers-reduced-motion:reduce){.count-grid strong,.count-grid div::after{animation:none!important}.count-grid div::after{opacity:.65}}
+
+/* Recuerdos del evento: carga privada y código QR. */
+.memories{background:radial-gradient(ellipse at center,#fffdf7 28%,#faeee7 100%)}
+.memories .hero-copy{max-width:620px;margin:0 auto 22px}
+.memory-qr{display:block;width:min(100%,230px);margin:0 auto 12px;padding:10px;border:1px solid var(--gold-light);border-radius:15px;background:#fff;box-shadow:0 6px 18px #8d682e12}
+.memory-qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.memory-hint{margin:0 auto 18px;color:var(--muted);font-size:.91rem}
+.memory-note{max-width:480px;margin:14px auto 0;color:var(--muted);font-size:.87rem}
