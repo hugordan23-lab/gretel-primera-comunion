@@ -258,3 +258,27 @@ body{background:#f9f2e8}
 .event-card h3{color:#65401c;font-weight:600}
 .event-time{color:#79501d}
 .eyebrow{color:#79501d;font-weight:700}
+
+/* Prueba: sello de oro en relieve y pétalos visibles durante la apertura. */
+.seal{width:clamp(92px,25.2vw,122px);font-size:clamp(3.7rem,10vw,4.3rem);border:4px solid #ecd8a1;background:radial-gradient(ellipse at 25% 18%,#fff5ca 0%,#e3c173 23%,#b98e3d 59%,#895b24 100%);box-shadow:inset 0 0 0 3px #a77a37,inset 0 0 0 6px #e0bd70,inset 0 0 16px #72501d90,0 9px 17px #71532565; text-shadow:0 2px 2px #775020}
+.seal::before{content:"";position:absolute;inset:9px;border:1px solid #fff1baaa;border-radius:50%;pointer-events:none}
+.seal::after{content:"✦";position:absolute;right:9%;top:7%;font:1.1rem Georgia,serif;color:#fff8d7;text-shadow:0 0 9px #fff1a5;animation:sealTwinkle 2.4s ease-in-out infinite}
+.cover.opening .seal{animation:sealReveal 1.35s ease both;opacity:1}
+.cover.opening .flap{transition-delay:.62s}
+.cover.opening .letter{transition-delay:.95s}
+@keyframes sealReveal{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.11);filter:brightness(1.22)}62%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.28)}}
+@keyframes sealTwinkle{50%{opacity:.45;transform:scale(.75)}}
+.spark{z-index:25;color:#d6a84b;text-shadow:0 0 6px #fff8cf,0 1px 3px #a36e24;font-size:1.45rem}
+.rose-petal--2::before{background:radial-gradient(ellipse at 25% 25%,#fff 0%,#fffdf6 45%,#e3d5c0 100%);box-shadow:inset 1px 0 3px #fff,0 2px 6px #a58e7640}
+.rose-petal--3::before{background:radial-gradient(ellipse at 25% 25%,#fff4cf 0%,#e9cb82 46%,#ba903d 100%);box-shadow:inset 1px 0 3px #fff9,0 2px 5px #9a703328;border-radius:65% 35% 44% 56%}
+.rose-petal{top:-60px}
+.personal-pass{background:radial-gradient(ellipse at center,#fffdf5,#faebda)}
+.pass-name{max-width:620px;margin:12px auto 20px;font:600 clamp(2rem,6vw,3.15rem)/1.15 var(--serif);color:#9b6915;text-shadow:0 1px 0 #fff8d1,0 2px 7px #d3ad5040;overflow-wrap:anywhere}
+.pass-count{margin:0 auto 23px;width:min(100%,280px);padding:15px 12px;border:1px solid var(--gold-light);border-radius:12px;background:#fffaf0}
+.pass-count strong{display:block;font:600 4rem/1 var(--serif);color:#80551f}
+.pass-count span{font:700 .8rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+#pass-qr{display:block;margin:auto;width:min(100%,240px);height:auto;image-rendering:pixelated;border:1px solid var(--gold-pale);border-radius:6px;background:white}
+.pass-id{font:600 .86rem system-ui,sans-serif;letter-spacing:.07em;color:var(--gold);margin:12px 0 8px}
+.pass-note,.pass-demo{color:var(--muted);font-size:.9rem}
+.pass-demo{margin-top:12px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.seal::after,.cover.opening .seal{animation:none!important}}

@@ -30,7 +30,7 @@ musicButton.addEventListener('click', () => music.paused ? playMusic() : music.p
 function sparkle(){
   if (reduceMotion) return;
   const r = $('openInvitation').getBoundingClientRect();
-  for(let i=0;i<16;i++){
+  for(let i=0;i<30;i++){
     const s = document.createElement('span');
     s.className='spark';
     s.textContent=i%2?'✦':'✧';
@@ -51,21 +51,21 @@ function rosePetals(){
   layer.className='rose-petals';
   layer.setAttribute('aria-hidden','true');
   const compact=window.innerWidth<=700;
-  const count=compact ? 20 : 34;
+  const count=compact ? 48 : 76;
   for(let i=0;i<count;i++){
     const petal=document.createElement('span');
-    petal.className='rose-petal rose-petal--'+(i%3);
+    petal.className='rose-petal rose-petal--'+(i%4);
     petal.style.setProperty('--x',((i+Math.random())/count*100)+'%');
-    petal.style.setProperty('--size',(13+Math.random()*15)+'px');
-    petal.style.setProperty('--duration',(5.8+Math.random()*4.4)+'s');
-    petal.style.setProperty('--delay',(Math.random()*5)+'s');
+    petal.style.setProperty('--size',(22+Math.random()*20)+'px');
+    petal.style.setProperty('--duration',(4.2+Math.random()*1.2)+'s');
+    petal.style.setProperty('--delay',(Math.random()*.85)+'s');
     petal.style.setProperty('--drift',((Math.random()-.5)*(compact?100:220))+'px');
     petal.style.setProperty('--spin',((Math.random()>.5?1:-1)*(220+Math.random()*460))+'deg');
     layer.append(petal);
   }
   document.body.append(layer);
   // Todos los elementos se retiran al finalizar para no consumir recursos.
-  setTimeout(()=>layer.remove(),15800);
+  setTimeout(()=>layer.remove(),6400);
 }
 
 function finishOpening(){
@@ -84,8 +84,8 @@ function openInvitation(){
   rosePetals();
   cover.classList.add('opening');
   if(reduceMotion){finishOpening();return;}
-  setTimeout(()=>cover.classList.add('exit'),1250);
-  setTimeout(finishOpening,1850);
+  setTimeout(()=>cover.classList.add('exit'),1850);
+  setTimeout(finishOpening,2500);
 }
 $('openInvitation').addEventListener('click',openInvitation);
 $('openLabel').addEventListener('click',openInvitation);
@@ -144,3 +144,31 @@ $('rsvp-form').addEventListener('submit',event=>{
   window.location.href=url;
 });
 $('guest-name').addEventListener('input',()=>$('guest-name').setCustomValidity(''));
+
+/* Un enlace transporta exclusivamente los datos de su propio pase, en el fragmento.
+   La lista privada nunca se aloja en GitHub. La validación del ingreso requiere
+   cotejar el folio con el registro privado del organizador. */
+function loadPersonalPass(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  const name=p.get('n'), count=Number(p.get('a')), folio=p.get('f'), code=p.get('q');
+  if(!name || name.length>100 || !Number.isInteger(count) || count<1 || count>99 || !folio || !/^[A-Za-z0-9-]{5,100}$/.test(folio) || !code) return;
+  const parts=code.split('.');
+  const size=Number(parts[0]);
+  if(!Number.isInteger(size)||size<21||size>177||(size-21)%4!==0||parts.length!==2) return;
+  let bytes;
+  try{bytes=atob(parts[1].replace(/-/g,'+').replace(/_/g,'/'));}catch{ return; }
+  if(bytes.length!==Math.ceil(size*size/8)) return;
+  const canvas=$('pass-qr'), moduleSize=Math.floor(240/(size+8)), side=moduleSize*(size+8);
+  canvas.width=canvas.height=side;
+  const ctx=canvas.getContext('2d'); ctx.fillStyle='#fff';ctx.fillRect(0,0,side,side);ctx.fillStyle='#181818';
+  for(let i=0;i<size*size;i++){if(bytes.charCodeAt(i>>3)&(128>>(i&7)))ctx.fillRect((i%size+4)*moduleSize,(Math.floor(i/size)+4)*moduleSize,moduleSize,moduleSize);}
+  $('pass-name').textContent=name;
+  $('pass-count').textContent=count;
+  $('pass-count-label').textContent=count===1?'Acceso reservado':'Accesos reservados';
+  $('pass-id').textContent='Folio · '+folio;
+  $('personal-pass').hidden=false;
+  $('guest-name').value=name;
+  guests.max=String(count);guests.value=String(count);
+  if(p.get('demo')==='1') $('pass-demo').hidden=false;
+}
+loadPersonalPass();

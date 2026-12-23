@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5ebd8">
+<meta name="referrer" content="no-referrer">
 <meta name="description" content="Acompáñanos a celebrar la Primera Comunión de Gretel Jurado Palafox el 13 de marzo de 2027.">
 <title>Gretel · Mi Primera Comunión</title>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <section class="cover" id="cover" aria-label="Sobre de la invitación">
@@ -51,6 +52,18 @@
       </div>
     </div>
   </header>
+
+  <section class="section reveal personal-pass" id="personal-pass" aria-labelledby="pass-title" hidden>
+    <div class="ornament" aria-hidden="true"><span></span>✦<span></span></div>
+    <h2 id="pass-title">Tu pase de acceso</h2>
+    <p>Invitación especialmente reservada para</p>
+    <p id="pass-name" class="pass-name"></p>
+    <div class="pass-count"><strong id="pass-count"></strong><span id="pass-count-label">Accesos reservados</span></div>
+    <canvas id="pass-qr" width="240" height="240" role="img" aria-label="Código QR del pase familiar"></canvas>
+    <p class="pass-id" id="pass-id"></p>
+    <p class="pass-note">Presenta este código al llegar al salón.</p>
+    <p class="pass-demo" id="pass-demo" hidden>Vista previa · Este pase no autoriza el ingreso.</p>
+  </section>
 
   <section class="family section reveal" aria-labelledby="family-title">
     <div class="small-cross" aria-hidden="true">✝</div>
@@ -165,6 +178,6 @@
 <audio id="music" loop preload="none" src="assets/ave-maria.mp3"></audio>
 <button id="musicButton" class="music-control" type="button" aria-label="Reproducir música" aria-pressed="false" hidden><span class="music-icon" aria-hidden="true">♫</span><span id="musicText">Música</span></button>
 <div id="musicStatus" class="sr-only" role="status"></div>
-<script src="script.js?v=2" defer></script>
+<script src="script.js?v=3" defer></script>
 </body>
 </html>
